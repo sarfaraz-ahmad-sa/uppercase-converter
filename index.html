@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uppercase Converter — Free Private Offline Browser Tool</title>
+<meta name="description" content="Convert any text to UPPERCASE instantly in your browser."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#F1F5F3;--surface:#FFF;--ink:#0E1B17;--muted:#667A71;--faint:#96A69E;--line:#DCE6E1;--inset:#F3F7F5;--brand:#0F766E;--brand-dark:#0B5F59;--brand-soft:#E5F4F1;--mint:#5EEAD4;--gold:#F6C453;--ok:#15803D;--warn:#B45309;--err:#B91C1C;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Outfit,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px;}
+header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.78);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20;}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:Syne,Outfit,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.3px;}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),#0E9F8E);color:#fff;font-size:14px;font-weight:800;box-shadow:0 8px 18px rgba(15,118,110,.28);}
+.brand em{font-style:normal;color:var(--brand);}
+.nav-links{display:flex;gap:18px;align-items:center;font-size:13.5px;font-weight:500;color:var(--muted);}
+.nav-links a:hover{color:var(--brand);}
+.nav-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;}
+.nav-cta:hover{background:var(--brand);}
+.hero{padding:44px 0 10px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:-160px -80px auto auto;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.34),transparent 65%);pointer-events:none;}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--brand-soft);border:1px solid #C7E6E1;color:var(--brand-dark);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.7px;margin-bottom:16px;}
+.pill i{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.18);}
+h1{font-family:Syne,Outfit,sans-serif;font-size:clamp(32px,4.6vw,50px);font-weight:800;line-height:1.04;letter-spacing:-1.8px;position:relative;z-index:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+h1 .ico{font-size:.85em;}
+.lead{margin-top:14px;max-width:640px;font-size:16.5px;color:var(--muted);line-height:1.7;position:relative;z-index:1;}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 16px 40px rgba(14,27,23,.06);margin:26px 0 22px;position:relative;z-index:2;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px;}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--inset);border-radius:12px;padding:11px 13px;font-size:14.5px;outline:none;transition:border-color .15s,background .15s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);background:#fff;}
+.field textarea{min-height:150px;resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.55;}
+.field input[type=color]{padding:3px;height:44px;cursor:pointer;}
+.field input[type=range]{padding:0;background:transparent;border:none;accent-color:var(--brand);}
+textarea.mono{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.55;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:11px;padding:11px 18px;font-weight:600;font-size:14px;cursor:pointer;background:var(--brand);color:#fff;transition:all .15s;}
+.btn:hover{background:var(--brand-dark);}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);}
+.btn.ghost:hover{border-color:var(--brand);color:var(--brand);}
+.btn.sm{padding:6px 11px;font-size:11.5px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-weight:500;}
+.result{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--inset);overflow:hidden;}
+.result-head{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;}
+.out{margin:0;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word;min-height:48px;max-height:520px;overflow:auto;}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+.stat{background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:14px;}
+.stat b{display:block;font-family:Syne,Outfit,sans-serif;font-size:25px;font-weight:800;letter-spacing:-.8px;}
+.stat span{font-size:12px;color:var(--muted);}
+.chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{padding:5px 10px;border-radius:999px;background:var(--inset);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);}
+.note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6;}
+.ok{color:var(--ok);}.warn{color:var(--warn);}.err{color:var(--err);}
+.checks{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 14px;}
+.checks label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);font-weight:500;cursor:pointer;}
+.checks input{accent-color:var(--brand);width:16px;height:16px;}
+.strength{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px;}
+.strength i{display:block;height:100%;width:0;background:linear-gradient(90deg,#EF4444,#F59E0B,#10B981);transition:width .25s;}
+.preview{margin-top:14px;border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;font-family:Syne,Outfit,sans-serif;font-size:26px;font-weight:800;background:#fff;min-height:84px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.md-preview{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff;font-size:15px;line-height:1.7;min-height:120px;word-break:break-word;}
+.md-preview h1{font-size:26px;letter-spacing:-.6px;margin:0 0 8px;display:block;}
+.md-preview h2{font-family:Syne,Outfit,sans-serif;font-size:21px;margin:14px 0 6px;}
+.md-preview h3{font-family:Syne,Outfit,sans-serif;font-size:17px;margin:12px 0 5px;}
+.md-preview p{margin:8px 0;}
+.md-preview ul{margin:8px 0 8px 20px;}
+.md-preview code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--inset);padding:2px 5px;border-radius:5px;}
+.md-preview pre{background:var(--inset);padding:12px;border-radius:10px;overflow:auto;}
+.md-preview a{color:var(--brand);text-decoration:underline;}
+.timer-display{font-family:'JetBrains Mono',monospace;font-size:clamp(52px,11vw,96px);font-weight:500;letter-spacing:2px;text-align:center;padding:18px 10px 14px;}
+.timer-modes{display:flex;gap:8px;justify-content:center;margin-bottom:6px;}
+.timer-modes button{border:1px solid var(--line);background:var(--inset);border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer;color:var(--muted);font-weight:600;}
+.timer-modes button.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.timer-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+.diff-line{display:block;padding:1px 6px;border-radius:4px;white-space:pre-wrap;}
+.diff-add{background:#DCFCE7;color:#166534;}
+.diff-del{background:#FEE2E2;color:#991B1B;}
+.diff-same{color:var(--muted);}
+.matches{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.matches li{background:var(--inset);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.matches li b{color:var(--brand);}
+.swatch-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.swatch{width:54px;height:54px;border-radius:12px;border:1px solid rgba(0,0,0,.08);position:relative;cursor:pointer;}
+.swatch span{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);}
+.color-dot{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.1);vertical-align:middle;margin-right:6px;}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);}
+footer b{color:var(--ink);}
+footer a{color:var(--brand);}
+footer a:hover{text-decoration:underline;}
+.related{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.8;}
+.related a{color:var(--brand);font-weight:600;}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr;}.nav-links{display:none;}.stat-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="https://sarfaraz-ahmad-sa.github.io/seef-tools/"><span class="logo">S</span>SEEF<em> Tools</em></a>
+    <nav class="nav-links">
+      <a href="https://sarfaraz-ahmad-sa.github.io/seef-tools/">All 123 tools</a>
+      <a href="https://github.com/sarfaraz-ahmad-sa/uppercase-converter" target="_blank" rel="noopener">Source ↗</a>
+      <a href="https://sarfaraz-ahmad-sa.github.io/SarfarazAhmad/" target="_blank" rel="noopener">Portfolio ↗</a>
+    </nav>
+    <a class="nav-cta" href="https://sarfaraz-ahmad-sa.github.io/seef-tools/">More tools →</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="pill"><i></i> FREE · PRIVATE · OFFLINE-FIRST</div>
+    <h1><span class="ico">🔠</span>Uppercase Converter</h1>
+    <p class="lead">Convert any text to UPPERCASE instantly in your browser.</p>
+  </section>
+  <section class="panel">
+<div class="field"><label>Input text</label><textarea id="in" class="mono" placeholder="Type or paste text here…"></textarea></div>
+<div class="field"><label>Output</label><textarea id="out" class="mono" readonly spellcheck="false"></textarea></div>
+<div class="row"><button class="btn ghost sm" id="copy">Copy output</button><span id="meta" class="note" style="margin:0"></span></div>
+  </section>
+  <p class="related">More free tools: <a href="https://sarfaraz-ahmad-sa.github.io/seef-tools/">SEEF Tools — 123 browser tools</a> · <a href="https://github.com/sarfaraz-ahmad-sa?tab=repositories" target="_blank" rel="noopener">all repositories</a></p>
+</main>
+<footer class="wrap">
+  <span>© 2026 <b>Uppercase Converter</b> by <a href="https://github.com/sarfaraz-ahmad-sa" target="_blank" rel="noopener">Sarfaraz Ahmad</a> · MIT licence</span>
+  <span>Runs 100% in your browser — nothing is uploaded.</span>
+</footer>
+<script>
+const $=s=>document.querySelector(s);
+function copy(text,btn){if(!text||!text.trim())return;const done=()=>{const t=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>t.textContent=t,1200);};const fb=()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fb);else fb();}
+
+const fn = s=>s.toUpperCase();
+const inp=$('#in'),out=$('#out'),meta=$('#meta');
+function run(){try{const r=fn(inp.value);out.value=r;out.style.color=r.startsWith('Invalid')||r.startsWith('Error')?'var(--err)':'';meta.textContent=inp.value.length+' → '+r.length+' characters';}catch(e){out.value='Error: '+e.message;}}
+inp.addEventListener('input',run);
+$('#copy').onclick=e=>copy(out.value,e.target);
+inp.value="Hello Sarfaraz";
+run();inp.focus();
+
+</script>
+</body>
+</html>
